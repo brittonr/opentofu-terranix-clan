@@ -1,7 +1,7 @@
 # Simplified backend configurations for terraform state management
 { pkgs }:
 
-{
+rec {
   # Local filesystem backend
   local =
     {

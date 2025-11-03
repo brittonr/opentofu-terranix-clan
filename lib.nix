@@ -38,9 +38,7 @@ rec {
     {
       module,
       moduleArgs ? { },
-      fileName ? "terraform.json",
-      validate ? true,    # Compatibility parameter
-      debug ? false,      # Compatibility parameter
+      fileName ? "terraform.json", # Compatibility parameter
     }:
     let
       config = evalTerranixModule { inherit module moduleArgs; };
@@ -393,10 +391,8 @@ rec {
       backendType ? "local",
       timeoutSec ? "10m",
       preTerraformScript ? "",
-      postTerraformScript ? "",
-      validateConfig ? true,  # Compatibility parameter
-      debugMode ? false,      # Compatibility parameter
-      prettyPrintJson ? false, # Compatibility parameter
+      postTerraformScript ? "", # Compatibility parameter
+      debugMode ? false, # Compatibility parameter
       customHealthCheck ? null,
       config ? defaultConfig,
     }:
@@ -411,7 +407,7 @@ rec {
         customHealthCheck
         config
         ;
-      terranixModule = terranixModule;
+      inherit terranixModule;
       terranixModuleArgs = moduleArgs;
       preTerraformScript = preTerraformScript + ''
         echo "Using terranix-generated configuration"

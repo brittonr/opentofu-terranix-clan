@@ -115,8 +115,7 @@
         in
         {
           default = pkgs.opentofu;
-          opentofu = pkgs.opentofu;
-          terranix = pkgs.terranix;
+          inherit (pkgs) opentofu terranix;
         }
       );
     };
